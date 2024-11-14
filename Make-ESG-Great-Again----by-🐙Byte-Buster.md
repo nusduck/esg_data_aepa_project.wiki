@@ -56,9 +56,15 @@ Interactive charts with tooltips, animations on data load, and possibly loading 
 
 
 ### Frontend Setup
-##### Create a React Project: 
-##### Install Dependencies: 
-##### File structure
+**Create a React Project:** Use npx create-react-app esg-website --template typescript to set up a TypeScript-based React project.
+
+**Install Dependencies:** 
+- Charting: ```recharts```
+- Icon: ```lucide-react```
+- Animations: ```framer-motion```
+
+**File structure:** 
+
 
 
 ### Data Flow
