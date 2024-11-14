@@ -150,12 +150,28 @@ Keeps track of every PDF's journey to Markdown glory.
 - Configurable: Adjust settings with YAML files and command-line magic. 
 
 **Effects:**
-##### Original format
+##### Original format:
+后端-图一
+##### Parse Result:
+后端-图二
 
-- Parse Result
+### 🧹Data Cleaned Data Detox
+**Cleans up Markdown content like a digital Marie Kondo, ensuring your data sparks joy.**
+##### Main Features
+- Table Transformation: 
+Converts Markdown tables into readable text. 
+- Markdown Makeover: 
+Strips away formatting for pure text bliss. 
+- Unit Unification: 
+Standardizes units like a linguistic diplomat. 
+- Text Tidying: 
+Cleans up pesky characters and spaces. 
+- Sentence Splitting: 
+Cleverly splits sentences without tripping over abbreviations. Highlights
+- Automated Efficiency: Cleans data with the grace of a seasoned butler. 
+- Flexible Configurations: Tailor settings to your heart's content.   
 
-
-
+### Text Filter 🗑️ 
 
 
 
