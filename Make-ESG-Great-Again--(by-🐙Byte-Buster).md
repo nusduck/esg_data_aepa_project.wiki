@@ -326,7 +326,7 @@ The sum of percentages is not equal to 1 in a group- deduct 1 point for a group
 
 - 🏆🎉🎉The histogram of confidence scores:
 后端图十二
-##### Step 9: "Human-in-the-loop" 👩‍🏫👨‍🏫
+**Step 9:** "Human-in-the-loop" 👩‍🏫👨‍🏫
 - 📉Low-quality ESG reports
 后端图十三
 - ✍️Irregular expression for the metric "B-GOV_ASS_ASR"
