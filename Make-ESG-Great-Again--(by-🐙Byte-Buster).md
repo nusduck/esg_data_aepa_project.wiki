@@ -94,7 +94,7 @@ For the Styling and UI of the ESG website, we’ll use a dark green theme to giv
 
 
 ## Data Transmission Flow
-### Data Transmission Flow
+### Diagram Explanation
 🖥️Frontend （React + TypeScript）
 
    ---->Intermediate Backend（Node.js + Express）
@@ -267,29 +267,29 @@ We can get the structured format like below:
 
 ✍️Create a validation system and compute the confidence scores
 
-##### Step 1: Missing fields (round 1) 🔍 
+**Step 1:** Missing fields (round 1) 🔍 
 - Missing question_id
 - Empty response
 - Values included in the list of invalid values
 
-##### Step 2: Remove and count repetitive units for percentage ("%" in "value") 📚
+**Step 2:** Remove and count repetitive units for percentage ("%" in "value") 📚
 
-##### Step 3: Missing fields (round 2) 📖
+**Step 3:** Missing fields (round 2) 📖
 - After removing the "%" from "value", it recognizes "value" which should be output as a number but is actually output as text.
 - This part directly identifies the number of all missing_fields ("value") in the first 43 metrics and replaces them all with "N/A".
 
-##### Step 4: 🎓Unify units
+**Step 4:** 🎓Unify units
 
      "t": ["tons", "metric tons", "tonnes"], 
      "tCO2e": ["tonnes of CO2 equivalent", "tonnes of CO2e", "tonnes of carbon dioxide equivalent", "tonnes CO2e"],
      "m³": ["m³", "cubic meters"],
      "Percentage (%)": ["%", "percent", "percentage"],
 
-##### Step 5: Missing fields (round 3)  ✍️📝 
+**Step 5:** Missing fields (round 3)  ✍️📝 
 - Invalid "value" & empty response of three text metrics
 - "B-GOV_CER_LRC", "B-GOV_ALF_AFD", "B-GOV_ASS_ASR"
 
-##### Step 6: Groups of metrics whose sum should be 1  ⏳
+**Step 6:** Groups of metrics whose sum should be 1  ⏳
     "B-SOC_GED_CEG_M": {"required": True, "unit": "Percentage (%)"},
     "B-SOC_GED_CEG_F": {"required": True, "unit": "Percentage (%)"},
 
@@ -308,11 +308,11 @@ We can get the structured format like below:
     "B-SOC_AGD_TOR_B35": {"required": True, "unit": "Percentage (%)"},
     "B-SOC_AGD_TOR_A50": {"required": True, "unit": "Percentage (%)"},
 
-##### Step 7: Unify "value" of "B-GOV_ASS_ASR"💡
+**Step 7:** Unify "value" of "B-GOV_ASS_ASR"💡
 - Find all reports that have "internal" or/and "external" or "N/A" fields in "value" under the question_id "B-GOV_ASS_ASR" and keep only those fields (upper case and lower case are acceptable) that correspond to these fields in the "value". (uppercase and lowercase are fine)
 - Perform the following operations on the modified json file generated after completing step 1, all the reports that do not have "internal" or "external" or "N/A" fields in the "value" under the question_id "B-GOV_ASS_ASR" or "N/A" fields under the question_id "ASSOV_ASSR" are output to a csv file.
 
-##### Step 8: Specify the quality of the retrieving process
+**Step 8:** Specify the quality of the retrieving process
 - 📝Reduced items:
 Missing question_id: deduct one point
 
