@@ -75,11 +75,13 @@ Interactive charts with tooltips, animations on data load, and possibly loading 
 
 ### Styling and UI
 For the Styling and UI of the ESG website, we’ll use a dark green theme to give a professional, eco-friendly look. The primary colors will include deep green shades for backgrounds and highlights, complemented by lighter greens and white for text and accents. We’ll use Tailwind CSS to handle most of the styling, leveraging its utility classes for rapid development, and some custom CSS for finer adjustments.
+
 ##### Key Styling Elements
 🤩Theme Colors:
 - Dark Green for backgrounds to create a solid, eco-focused look.
 - Accent Green for highlights, buttons, and hover effects, providing a bright contrast that draws attention to key elements.
 - Light Green and White for text to maintain readability and visual appeal against dark backgrounds.
+
 ##### Layout and Component Styling
 🤩Layout and Component Styling
 - Navbar: A fixed navbar with a dark green background and icons for easy navigation between pages. Hover effects and active states will be styled with accent greens to improve user interaction.
@@ -117,10 +119,46 @@ This architecture supports good modularization, suitable for frontend-backend se
 
 
 
-
-
-
-
 ## Backend
 ### Module Introduction
+##### 📤 Batch Download
+**Ever felt like your computer is your personal assistant? This module makes it happen! It fetches ESG reports faster than you can say "sustainability," logging every step like a digital diary.**
+
+**Main Features:**
+- Bulk PDF Download: Reads keywords from CompanyList.csv and scours Google for "sustainability report 2022" PDFs. Snags the first match and saves it locally. It's like speed dating for documents! 
+- Log Everything: Logs each download success or failure in down_loadlog.csv. Think of it as your ESG report scorecard.   
+- Progress Parade: Watch the download progress with tqdm like it's a parade of PDFs. 
+  
+**Highlights:**
+- Automation Galore: Minimizes manual labor, maximizing your chill time. 
+- User Agent Magic: Disguises requests to avoid the "bot block."  
+
+### 📄PDF Parse (AI-driven)  PDF Parsing Wizardry 
+**Transform PDFs into Markdown masterpieces with the help of Google's Gemini-Flash model. It's like magic, but real!**
+
+**Main Features:**
+- PDF Sorcery: 
+Converts each page into images, capturing tables and charts with RapidLayout.   
+- Image Whisperer: 
+Uses Gemini-Flash for image-to-Markdown transformation. Multithreading for speed! 
+- Log Everything: 
+Keeps track of every PDF's journey to Markdown glory. 
+
+**Highlights:**
+- Automated Brilliance: Reads, parses, and converts with minimal human intervention. 
+- Multithreading Marvel: Faster than a speeding bullet! 
+- Configurable: Adjust settings with YAML files and command-line magic. 
+
+**Effects:**
+##### Original format
+
+- Parse Result
+
+
+
+
+
+
+
+
 
