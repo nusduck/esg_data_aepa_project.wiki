@@ -1,6 +1,6 @@
 ## Project Overview
 ### 📚Project Name: ESG Information Extraction and Analysis System 
-### 📖 Welcome to the world of ESG, where we dive deep into the realms of Environment, Social, and Governance data, extracting insights with the finesse of a ninja and the precision of a Swiss watch.
+**📖 Welcome to the world of ESG, where we dive deep into the realms of Environment, Social, and Governance data, extracting insights with the finesse of a ninja and the precision of a Swiss watch.**
 ### ⭐Main Future:
 - AI-Powered Backend: Cutting-edge AI drives deep ESG data extraction and analysis.
 - Interactive Frontend: Dive into an immersive ESG data experience.
