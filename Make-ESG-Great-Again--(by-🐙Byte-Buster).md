@@ -11,9 +11,9 @@
 
 ## System Architecture
 ### Frontend architecture diagram
-
+![](https://hexo.kygoho.win/upload/uploads/1d3d313b-46ef-43ea-a2e3-2e9ba3c2bb29.jpg)
 ### Backend Architecture Diagram
-
+![](https://hexo.kygoho.win/upload/uploads/3e69a355-7190-402a-a8e2-5ebca9a7c930.jpg)
 
 ## Frontend
 ### Project Structure and Component Setup
@@ -151,9 +151,9 @@ Keeps track of every PDF's journey to Markdown glory.
 
 **Effects:**
 ##### Original format:
-后端-图一
+![](https://hexo.kygoho.win/upload/uploads/30aac6c1-b9b2-457c-92bb-6ede835461df.jpg)
 ##### Parse Result:
-后端-图二
+![](https://hexo.kygoho.win/upload/uploads/19e37e3b-074f-44e0-9e60-c77d0b59fdee.jpg)
 
 ### 🧹Data Cleaned Data Detox
 **Cleans up Markdown content like a digital Marie Kondo, ensuring your data sparks joy.**
@@ -176,7 +176,7 @@ Cleverly splits sentences without tripping over abbreviations. Highlights
 - Using the high scoring BERT large model https://huggingface.co/yiyanghkust/finbert-esg already available on the Hugging Face platform, the large volume of original text is filtered to pick out only sentences about ESG related to facilitate subsequent operations. Powerful natural language understanding through large models, no training required to obtain classification results.
 - Example: 
 Here's a graph of the distribution of data on sentence scores vs. density
-后端-图三
+![](https://hexo.kygoho.win/upload/uploads/ddc1be4d-1cfb-4da4-8866-2ea7182f80d3.jpg)
 - We intercept ESG texts with scores above 0.9. This step filters out roughly 60% of the non-ESG-related text in a company's annual report.
 
 ### ✍️Text Annotate (AI-driven) Annotation Awesomeness
@@ -184,8 +184,7 @@ Here's a graph of the distribution of data on sentence scores vs. density
 ##### Main Features
 - Text Annotation: 
 Annotates text with BIO scheme precision
-后端-文件一
-后端-文件二
+
 - Log Everything: 
 Tracks every annotation adventure. 
 
@@ -195,7 +194,7 @@ Tracks every annotation adventure.
 
 ##### Effects
 **Outputs:**
-后端-图四
+![](https://hexo.kygoho.win/upload/uploads/1ef14ac5-fd7d-44cc-815d-9a5c3a15c50d.jpg)
 
 
 ### NER Recognize 🔍 
@@ -223,7 +222,7 @@ c. Oversampling low frequency tags
 
 'eval_f1': 0.8526105924205835
 
-后端图五，后端图六
+![](https://hexo.kygoho.win/upload/uploads/a89cb72d-e171-4844-b892-233408df3bd0.jpg)
 
 - We also finetuned https://huggingface.co/nbroad/ESG-BERT which is a BERT model for ESG text categorization of 110M parameters. But its performance is a little bit worse than base-NER.
 
@@ -232,7 +231,9 @@ c. Oversampling low frequency tags
 ### Metric Result 📈 
 - Crafts ESG metric masterpieces: Input ESG annual report text, output entity identification labels. Examples are shown below:
 **Input:**
-后端图七
+```text
+"our target is to have 100 % of our branches certified green mark platinum in singapore by the end of 2024 . . table 1 : our energy and carbon footprint 1 : 2023 : energy : total energy consumption megawatt-hours 2 , singapore : 65,832 , hong kong : 10,041 , china : 5,480 , taiwan : 6,394 , india : 19,313 , indonesia : 12,670 , international centres : 1,627 3 , total : 121,357 : energy intensity by total income megawatt-hours/ singapore dollar million , singapore : 4.91 , hong kong : 3.12 , china : 8.88 , taiwan : 11.69 , india : 29.76 , indonesia : 19.37 , international centres : 1.90 , total : 6.09 : a from non-renewables megawatt-hours 4 , singapore : 64,816 , hong kong : 10,041 , china : 5,480 , taiwan : 6,331 , india : 19,135 , indonesia : 12,408 , international centres : 1,627 , total : 119,838 : b from renewables production megawatt-hours , singapore : 1,016 , hong kong : 0 , china : 0 , taiwan : 63 , india : 178 , indonesia : 262 , international centres : 0 , total : 1,519 : purchased renewable energy certificates megawatt-hours 5 , singapore : 0 , hong kong : 10,100 , china : 5,500 , taiwan : 0 , india : 19,200 , indonesia : 13,000 , international centres : 0 , total : 47,800 : carbon 6 : total carbon emissions , market-based tonnes of carbon dioxide equivalent 7 = a + b ii + c , singapore : 37,402 , hong kong : 2,299 , china : 2,180 , taiwan : 3,245 , india : 3,886 , indonesia : 3,084 , international centres : 1,350 , total : 53,446 : total carbon emission intensity , market-based , by total income tonnes of carbon dioxide equivalent/ singapore dollar million 8 , singapore : 2.79 , hong kong : 0.72 , china : 3.53 , taiwan : 5.93 , india : 5.99 , indonesia : 4.72 , international centres : 1.57 , total : 2.68 : a scope 1 tonnes of carbon dioxide equivalent 9 , singapore : 217 , hong kong : 22 , china : 0 , taiwan : 0 , india : 147 , indonesia : 196 , international centres : 0 , total : 582 : b scope 2 tonnes of carbon dioxide equivalent 10 : i . gross location-based , singapore : 16,265 , hong kong : 4,980 , china : 2,068 , taiwan : 2,653 , india : 11,852 , indonesia : 7,185 , international centres : 794 , total : 45,797 "
+```
 **Output (Scripted results):**
 后端图八
 
@@ -250,9 +251,19 @@ c. Oversampling low frequency tags
 
 ##### Effects
 We can get the structured format like below:
-后端图九
-后端图十
+![](https://hexo.kygoho.win/upload/uploads/c99ef706-c250-4810-b4e0-d07fbbdb04b0.jpg)
+```json
+# structure of json
+(
+required = ['value', 'unit', 'from_sentences'],
+        properties={
+            "value": content.Schema(type=content.Type.STRING),
+            "unit": content.Schema(type=content.Type.STRING),
+            "from_sentences": content.Schema(type=content.Type.STRING),
+        }
+)        
 
+```
 ##### Retrieve Questions
 后端图十一
 
@@ -325,10 +336,10 @@ Repeated occurrence of units (%) - deduct 0.3 points
 The sum of percentages is not equal to 1 in a group- deduct 1 point for a group
 
 - 🏆🎉🎉The histogram of confidence scores:
-后端图十二
+![](https://hexo.kygoho.win/upload/uploads/f35becc9-b6f2-4e1c-b1cd-5d4b4eb89b7c.jpg)
 **Step 9:** "Human-in-the-loop" 👩‍🏫👨‍🏫
 - 📉Low-quality ESG reports
-后端图十三
+![](https://hexo.kygoho.win/upload/uploads/933d2b41-fdb3-4e96-99ab-abcde5e4d65e.jpg)
 - ✍️Irregular expression for the metric "B-GOV_ASS_ASR"
 
 
@@ -337,7 +348,7 @@ The sum of percentages is not equal to 1 in a group- deduct 1 point for a group
 - 📝 Weighted Metrics Analysis: Uses a structured model where each ESG dimension includes specific metrics with weighted significance—for example, GHG emissions, energy and water usage, and governance structures
 - 🔍 Differentiation of Positive and Negative Metrics: Metrics are classified as either positive or negative based on their environmental, social, and governance implications. Positive metrics (e.g., diversity, employment, health and safety) contribute positively to the ESG score, where higher values indicate better performance. In contrast, negative metrics (e.g., greenhouse gas emissions, waste, water usage) are scored such that lower values reflect better performance. The classification ensures that each metric is aligned with its impact, allowing the scoring model to accurately represent a company’s ESG performance. By applying appropriate z-score transformations, positive metrics reward high values, while negative metrics penalize them, fostering a balanced assessment across various ESG dimensions.
 
-后端图十四
+![](https://hexo.kygoho.win/upload/uploads/f63e5b5e-a2e8-4cee-9173-24fd69e388ef.jpg)
 
 **🕵️‍♂️ The weighting of these ESG indicators is based on standards from MSCI ESG Ratings, SASB (Sustainability Accounting Standards Board), GRI (Global Reporting Initiative), and UN PRI (Principles for Responsible Investment).**
 
@@ -348,7 +359,7 @@ The sum of percentages is not equal to 1 in a group- deduct 1 point for a group
 - 💯 Intuitive Letter Rating System: Summarizes ESG performance with a letter rating from ‘AAA’ to ‘CCC,’ making it easy to interpret results and identify sustainability leaders and laggards.
 
 - 🏆 Summary Table of Company Scores: 
-后端图十五
+![](https://hexo.kygoho.win/upload/uploads/ddd41892-3ebc-4ffb-a604-ad7636ef10e9.jpg)
 
 📰 Displays Total ESG Score alongside Environmental (ENV), Social (SOC), Governance (GOV), and Coverage Scores for each company. 
 
@@ -366,7 +377,14 @@ Corresponding Letter Rating (e.g., AA, BBB) indicating ESG performance relative 
 - Automated Vigilance: Guards against greenwashing with AI insight.   
 
 ##### Rule of assessment
-后端图十六
+```markdown
+Alignment of Goals and Actions: Has the company set clear sustainability goals and provided data to support its progress? Are there phased achievements and specific short-term action plans? If the goals remain aspirational without concrete data, mark as potential greenwashing.
+Data Transparency and Credibility: Are the sustainability data in the report specific, quantifiable, and transparent? Has the report been verified by an independent third party? If data are vague or lack third-party verification, mark as potential greenwashing.
+Balance of Environmental Impact and Benefits: Does the company selectively disclose positive environmental impacts while downplaying or hiding negative impacts? If the company emphasizes certain green initiatives but omits the overall environmental impact of core operations, mark as potential greenwashing.
+Use of Environmental Terminology: Does the company use ambiguous or inaccurate environmental terms, such as “green” or “eco-friendly”? If these terms lack clear definitions or supporting data, mark as potential greenwashing.
+Sustainability “Gaps”: Does the report cover the sustainability of the supply chain? Does it consider the entire product lifecycle? If key parts of the supply chain or lifecycle impacts are omitted, mark as potential greenwashing.
+Consistency and Transparency of Reporting: When comparing reports across different years, is there evidence of selective disclosure or changes in how negative information is presented? Does the company meet industry standards for transparency, especially in key environmental and social performance metrics? If reporting is inconsistent or falls short of industry standards, mark it as potential greenwashing.
+```
 
 ### 📰Real-time Information Obtain (AI-driven) Real-time ESG Sleuth
 **Hunts for real-time ESG info like a digital news hound.**
@@ -376,11 +394,19 @@ Corresponding Letter Rating (e.g., AA, BBB) indicating ESG performance relative 
 ##### Highlights
 - Automated News Gathering: Keeps you updated with real-time ESG insights.   
 ##### Examples
-后端图十七
-
-
-
-
+```markdown
+ESG Analysis of Net Pacific Financial Holdings Limited
+Positive Aspects (Inferences and General Trends):
+Governance: As a publicly listed company in Singapore (5QY.SI), Net Pacific is subject to regulatory and reporting standards, indicating a degree of governance transparency. The availability of financial reports suggests some commitment to financial accountability. However, specific governance practices such as board diversity and executive compensation are not detailed.
+Environmental: While no specific environmental initiatives are mentioned, Net Pacific's financing activities could potentially support environmentally friendly projects, depending on their investment criteria. The expansion into the golf business could have environmental impacts, but further information on practices like water usage and waste management is needed.
+Social: The focus on providing financing to SMEs could have a positive social impact by supporting job creation and economic development. The golf business might promote healthy lifestyles and community engagement, though more operational details are needed.
+Negative Aspects (Inferences and General Trends):
+Environmental: The absence of information on environmental sustainability measures is notable. Without transparency on carbon footprint and resource consumption, negative inferences may arise. The golf business could have adverse environmental impacts if not managed sustainably.
+Social: Lack of information on employee diversity, labor practices, and community engagement is concerning. The financing services might support unsustainable or unethical practices without further detail, complicating a thorough social impact assessment.
+Governance: While regulatory compliance is expected, the lack of detailed governance information raises concerns about potential weaknesses in corruption prevention and ethical conduct. Reported financial losses could indicate governance issues needing further exploration.
+Overall:
+The current information is insufficient for a comprehensive ESG assessment. More data from Net Pacific Financial Holdings Limited's sustainability reports, news articles, and social media are needed for a more accurate evaluation. Greater transparency on ESG practices is essential for a thorough analysis.
+```
 
 
 
