@@ -11,7 +11,7 @@
 - Automation Galore: Minimizes manual labor, maximizing your chill time. 
 - User Agent Magic: Disguises requests to avoid the "bot block."  
 
-### PDF Parse (AI-driven)  PDF Parsing Wizardry 📄
+## PDF Parse (AI-driven)  PDF Parsing Wizardry 📄
 **Transform PDFs into Markdown masterpieces with the help of Google's Gemini-Flash model. It's like magic, but real!**
 
 **Main Features:**
@@ -33,7 +33,7 @@ Keeps track of every PDF's journey to Markdown glory.
 - **Parse Result:**
 ![](https://hexo.kygoho.win/upload/uploads/19e37e3b-074f-44e0-9e60-c77d0b59fdee.jpg)
 
-### Data Cleaned Data Detox 🧹
+## Data Cleaned Data Detox 🧹
 **Cleans up Markdown content like a digital Marie Kondo, ensuring your data sparks joy.**
 
 **Main Features:**
@@ -50,7 +50,7 @@ Cleverly splits sentences without tripping over abbreviations. Highlights
 - Automated Efficiency: Cleans data with the grace of a seasoned butler. 
 - Flexible Configurations: Tailor settings to your heart's content.   
 
-### Text Filter 🗑️ 
+## Text Filter 🗑️ 
 - Sifts through text like a gold miner, keeping only the ESG nuggets. 
 - Using the high scoring BERT large model https://huggingface.co/yiyanghkust/finbert-esg already available on the Hugging Face platform, the large volume of original text is filtered to pick out only sentences about ESG related to facilitate subsequent operations. Powerful natural language understanding through large models, no training required to obtain classification results.
 - Example: 
@@ -58,7 +58,7 @@ Here's a graph of the distribution of data on sentence scores vs. density
 ![](https://hexo.kygoho.win/upload/uploads/ddc1be4d-1cfb-4da4-8866-2ea7182f80d3.jpg)
 - We intercept ESG texts with scores above 0.9. This step filters out roughly 60% of the non-ESG-related text in a company's annual report.
 
-### Text Annotate (AI-driven) Annotation Awesomeness ✍️
+## Text Annotate (AI-driven) Annotation Awesomeness ✍️
 **Uses Gemini-Flash for text annotation, turning words into JSON gems.**
 **Main Features:**
 - Text Annotation: 
@@ -76,7 +76,7 @@ Tracks every annotation adventure.
 ![](https://hexo.kygoho.win/upload/uploads/1ef14ac5-fd7d-44cc-815d-9a5c3a15c50d.jpg)
 
 
-### NER Recognize 🔍 
+## NER Recognize 🔍 
 **Sniffs out entities like a digital bloodhound, capturing names and metrics.**
 - The BERT model we mainly fine-tuned is the https://huggingface.co/dslim/[bert-base-NER](https://huggingface.co/dslim/bert-base-NER) on the hugging face platform
 - Data enhancement of 33 annotated Singapore Annual report texts on the financial sector:
@@ -107,7 +107,7 @@ Tracks every annotation adventure.
 
 - And We finetuned https://huggingface.co/dslim/[bert-large-NER](https://huggingface.co/dslim/bert-large-NER/)/, a lager model which has 340M parameters, as well. This model has a slightly better performance, but with a huge training cost.
 
-### Metric Result 📈 
+## Metric Result 📈 
 **Crafts ESG metric masterpieces:**
 - Input ESG annual report text, output entity identification labels. 
 - Examples are shown below:
@@ -130,7 +130,7 @@ Tracks every annotation adventure.
 | **Scope 2 Emissions**   | CO₂e (tonnes, Gross Location-Based) | 16,265        | 4,980         | 2,068     | 2,653      | 11,852    | 7,185         | 794                       | 45,797     |
 
 
-### Data Retrieve (AI-driven) Data Detective 🕵️‍♂️
+## Data Retrieve (AI-driven) Data Detective 🕵️‍♂️
 **Retrieves answers from ESG reports using LLM magic, like a digital Sherlock Holmes.**
 
 **Main Features:**
@@ -208,7 +208,7 @@ required = ['value', 'unit', 'from_sentences'],
 | B-GOV_ASS_ASR          | What type of assurance (internal, external, or none) has been provided for the sustainability report?                                                          |
 
 
-### Data Validation
+## Data Validation
 **Ensures data accuracy with the precision of a Swiss watchmaker.**
 
 📤Improve the quality of retrieved data and make it more accurate as the input of scoring system
@@ -329,7 +329,7 @@ required = ['value', 'unit', 'from_sentences'],
 - ✍️Irregular expression for the metric "B-GOV_ASS_ASR"
 
 
-### 📈 Scored Model 
+## 📈 Scored Model 
 - ♻️ **Quantitative ESG Assessment:** The scoring model evaluates ESG performance comprehensively across Environmental, Social, and Governance (ESG) dimensions, acting as a “seasoned judge.
 - 📝 **Weighted Metrics Analysis:** Uses a structured model where each ESG dimension includes specific metrics with weighted significance—for example, GHG emissions, energy and water usage, and governance structures
 - 🔍 **Differentiation of Positive and Negative Metrics:** Metrics are classified as either positive or negative based on their environmental, social, and governance implications. Positive metrics (e.g., diversity, employment, health and safety) contribute positively to the ESG score, where higher values indicate better performance. In contrast, negative metrics (e.g., greenhouse gas emissions, waste, water usage) are scored such that lower values reflect better performance. The classification ensures that each metric is aligned with its impact, allowing the scoring model to accurately represent a company’s ESG performance. By applying appropriate z-score transformations, positive metrics reward high values, while negative metrics penalize them, fostering a balanced assessment across various ESG dimensions.
@@ -353,7 +353,7 @@ required = ['value', 'unit', 'from_sentences'],
 
     Corresponding Letter Rating (e.g., AA, BBB) indicating ESG performance relative to peers.
 
-### Green Wash Analysis (AI-driven) Greenwashing Guardian🚨
+## Green Wash Analysis (AI-driven) Greenwashing Guardian🚨
 **Detects greenwashing with Gemini-Flash, ensuring ESG integrity.**
 **Main Features:**
 - Greenwashing Detection: Analyzes reports for greenwashing shenanigans. 
@@ -372,7 +372,7 @@ Sustainability “Gaps”: Does the report cover the sustainability of the suppl
 Consistency and Transparency of Reporting: When comparing reports across different years, is there evidence of selective disclosure or changes in how negative information is presented? Does the company meet industry standards for transparency, especially in key environmental and social performance metrics? If reporting is inconsistent or falls short of industry standards, mark it as potential greenwashing.
 ```
 
-### Real-time Information Obtain (AI-driven) Real-time ESG Sleuth📰
+## Real-time Information Obtain (AI-driven) Real-time ESG Sleuth📰
 **Hunts for real-time ESG info like a digital news hound.**
 
 **Main Features:**
