@@ -329,7 +329,7 @@ required = ['value', 'unit', 'from_sentences'],
 - ✍️Irregular expression for the metric "B-GOV_ASS_ASR"
 
 
-## 📈 Scored Model 
+## Scored Model 📈 
 - ♻️ **Quantitative ESG Assessment:** The scoring model evaluates ESG performance comprehensively across Environmental, Social, and Governance (ESG) dimensions, acting as a “seasoned judge.
 - 📝 **Weighted Metrics Analysis:** Uses a structured model where each ESG dimension includes specific metrics with weighted significance—for example, GHG emissions, energy and water usage, and governance structures
 - 🔍 **Differentiation of Positive and Negative Metrics:** Metrics are classified as either positive or negative based on their environmental, social, and governance implications. Positive metrics (e.g., diversity, employment, health and safety) contribute positively to the ESG score, where higher values indicate better performance. In contrast, negative metrics (e.g., greenhouse gas emissions, waste, water usage) are scored such that lower values reflect better performance. The classification ensures that each metric is aligned with its impact, allowing the scoring model to accurately represent a company’s ESG performance. By applying appropriate z-score transformations, positive metrics reward high values, while negative metrics penalize them, fostering a balanced assessment across various ESG dimensions.
