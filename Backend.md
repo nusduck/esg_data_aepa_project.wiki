@@ -1,5 +1,5 @@
 ## Module Introduction
-### 📤 Batch Download
+### Batch Download 📤 
 **Ever felt like your computer is your personal assistant? This module makes it happen! It fetches ESG reports faster than you can say "sustainability," logging every step like a digital diary.**
 
 **Main Features:**
@@ -11,7 +11,7 @@
 - Automation Galore: Minimizes manual labor, maximizing your chill time. 
 - User Agent Magic: Disguises requests to avoid the "bot block."  
 
-### 📄PDF Parse (AI-driven)  PDF Parsing Wizardry 
+### PDF Parse (AI-driven)  PDF Parsing Wizardry 📄
 **Transform PDFs into Markdown masterpieces with the help of Google's Gemini-Flash model. It's like magic, but real!**
 
 **Main Features:**
@@ -35,7 +35,8 @@ Keeps track of every PDF's journey to Markdown glory.
 
 ### Data Cleaned Data Detox 🧹
 **Cleans up Markdown content like a digital Marie Kondo, ensuring your data sparks joy.**
-##### Main Features
+
+**Main Features:**
 - Table Transformation: 
 Converts Markdown tables into readable text. 
 - Markdown Makeover: 
@@ -57,48 +58,48 @@ Here's a graph of the distribution of data on sentence scores vs. density
 ![](https://hexo.kygoho.win/upload/uploads/ddc1be4d-1cfb-4da4-8866-2ea7182f80d3.jpg)
 - We intercept ESG texts with scores above 0.9. This step filters out roughly 60% of the non-ESG-related text in a company's annual report.
 
-### ✍️Text Annotate (AI-driven) Annotation Awesomeness
+### Text Annotate (AI-driven) Annotation Awesomeness ✍️
 **Uses Gemini-Flash for text annotation, turning words into JSON gems.**
-##### Main Features
+**Main Features:**
 - Text Annotation: 
 Annotates text with BIO scheme precision
 
 - Log Everything: 
 Tracks every annotation adventure. 
 
-##### Highlights
+**Highlights:**
 - Automated Annotation: Annotates with AI flair, free your hands.
 - Multithreading Power: Speedy and efficient.   
 
-##### Effects
-**Outputs:**
+**Effects:**
+- Outputs:
 ![](https://hexo.kygoho.win/upload/uploads/1ef14ac5-fd7d-44cc-815d-9a5c3a15c50d.jpg)
 
 
 ### NER Recognize 🔍 
-- Sniffs out entities like a digital bloodhound, capturing names and metrics. 
+**Sniffs out entities like a digital bloodhound, capturing names and metrics.**
 - The BERT model we mainly fine-tuned is the https://huggingface.co/dslim/[bert-base-NER](https://huggingface.co/dslim/bert-base-NER) on the hugging face platform
-- Data enhancement of 33 annotated Singapore Annual report texts on the financial sector
+- Data enhancement of 33 annotated Singapore Annual report texts on the financial sector:
 
-a. Combining labels with small sample sizes of the same nature
+     a. Combining labels with small sample sizes of the same nature
 
-b. Retain about 15 percent of non-physical sentences
+     b. Retain about 15 percent of non-physical sentences
 
-c. Oversampling low frequency tags
+     c. Oversampling low frequency tags
 
 - Train to the best.
 - Final parameters 110M
 - Performance on evaluation set：
 
-'eval_loss': 0.5392122268676758, 
+     'eval_loss': 0.5392122268676758, 
 
-'eval_accuracy': 0.86078280389976,
+     'eval_accuracy': 0.86078280389976,
 
-'eval_precision': 0.8499407766536674, 
+     'eval_precision': 0.8499407766536674, 
 
-'eval_recall': 0.86078280389976, 
+     'eval_recall': 0.86078280389976, 
 
-'eval_f1': 0.8526105924205835
+     'eval_f1': 0.8526105924205835
 
 ![](https://hexo.kygoho.win/upload/uploads/a89cb72d-e171-4844-b892-233408df3bd0.jpg)
 
@@ -107,27 +108,42 @@ c. Oversampling low frequency tags
 - And We finetuned https://huggingface.co/dslim/[bert-large-NER](https://huggingface.co/dslim/bert-large-NER/)/, a lager model which has 340M parameters, as well. This model has a slightly better performance, but with a huge training cost.
 
 ### Metric Result 📈 
-- Crafts ESG metric masterpieces: Input ESG annual report text, output entity identification labels. Examples are shown below:
+**Crafts ESG metric masterpieces:**
+- Input ESG annual report text, output entity identification labels. 
+- Examples are shown below:
+
 **Input:**
 ```text
 "our target is to have 100 % of our branches certified green mark platinum in singapore by the end of 2024 . . table 1 : our energy and carbon footprint 1 : 2023 : energy : total energy consumption megawatt-hours 2 , singapore : 65,832 , hong kong : 10,041 , china : 5,480 , taiwan : 6,394 , india : 19,313 , indonesia : 12,670 , international centres : 1,627 3 , total : 121,357 : energy intensity by total income megawatt-hours/ singapore dollar million , singapore : 4.91 , hong kong : 3.12 , china : 8.88 , taiwan : 11.69 , india : 29.76 , indonesia : 19.37 , international centres : 1.90 , total : 6.09 : a from non-renewables megawatt-hours 4 , singapore : 64,816 , hong kong : 10,041 , china : 5,480 , taiwan : 6,331 , india : 19,135 , indonesia : 12,408 , international centres : 1,627 , total : 119,838 : b from renewables production megawatt-hours , singapore : 1,016 , hong kong : 0 , china : 0 , taiwan : 63 , india : 178 , indonesia : 262 , international centres : 0 , total : 1,519 : purchased renewable energy certificates megawatt-hours 5 , singapore : 0 , hong kong : 10,100 , china : 5,500 , taiwan : 0 , india : 19,200 , indonesia : 13,000 , international centres : 0 , total : 47,800 : carbon 6 : total carbon emissions , market-based tonnes of carbon dioxide equivalent 7 = a + b ii + c , singapore : 37,402 , hong kong : 2,299 , china : 2,180 , taiwan : 3,245 , india : 3,886 , indonesia : 3,084 , international centres : 1,350 , total : 53,446 : total carbon emission intensity , market-based , by total income tonnes of carbon dioxide equivalent/ singapore dollar million 8 , singapore : 2.79 , hong kong : 0.72 , china : 3.53 , taiwan : 5.93 , india : 5.99 , indonesia : 4.72 , international centres : 1.57 , total : 2.68 : a scope 1 tonnes of carbon dioxide equivalent 9 , singapore : 217 , hong kong : 22 , china : 0 , taiwan : 0 , india : 147 , indonesia : 196 , international centres : 0 , total : 582 : b scope 2 tonnes of carbon dioxide equivalent 10 : i . gross location-based , singapore : 16,265 , hong kong : 4,980 , china : 2,068 , taiwan : 2,653 , india : 11,852 , indonesia : 7,185 , international centres : 794 , total : 45,797 "
 ```
 **Output (Scripted results):**
-后端图八
+| **Category**            | **Metric**                          | **Singapore** | **Hong Kong** | **China** | **Taiwan** | **India** | **Indonesia** | **International Centres** | **Total**  |
+|--------------------------|--------------------------------------|---------------|---------------|-----------|------------|-----------|---------------|---------------------------|------------|
+| **Energy**              | Total Energy Consumption (MWh)      | 65,832        | 10,041        | 5,480     | 6,394      | 19,313    | 12,670        | 1,627                     | 121,357    |
+| **Energy Intensity**    | MWh/SGD Million                     | 4.91          | 3.12          | 8.88      | 11.69      | 29.76     | 19.37         | 1.90                      | 6.09       |
+| **Non-Renewable Energy**| Total (MWh)                         | 64,816        | 10,041        | 5,480     | 6,331      | 19,135    | 12,408        | 1,627                     | 119,838    |
+| **Renewable Energy**    | Total (MWh)                         | 1,016         | 0             | 0         | 63         | 178       | 262           | 0                         | 1,519      |
+| **Purchased Renewable RECs** | Total (MWh)                   | 0             | 10,100        | 5,500     | 0          | 19,200    | 13,000        | 0                         | 47,800     |
+| **Carbon Emissions**    | Total CO₂e (tonnes)                 | 37,402        | 2,299         | 2,180     | 3,245      | 3,886     | 3,084         | 1,350                     | 53,446     |
+| **Carbon Emission Intensity** | CO₂e/SGD Million             | 2.79          | 0.72          | 3.53      | 5.93       | 5.99      | 4.72          | 1.57                      | 2.68       |
+| **Scope 1 Emissions**   | CO₂e (tonnes)                       | 217           | 22            | 0         | 0          | 147       | 196           | 0                         | 582        |
+| **Scope 2 Emissions**   | CO₂e (tonnes, Gross Location-Based) | 16,265        | 4,980         | 2,068     | 2,653      | 11,852    | 7,185         | 794                       | 45,797     |
 
-### 🕵️‍♂️Data Retrieve (AI-driven) Data Detective
+
+### Data Retrieve (AI-driven) Data Detective 🕵️‍♂️
 **Retrieves answers from ESG reports using LLM magic, like a digital Sherlock Holmes.**
-##### Main Features
+
+**Main Features:**
 - Long context window of up to one million tokens(text: Over 700,000 words).
 - Multi-token polling.
 - Structured output format: Output as designated JSON format.
 - Log Everything: Chronicles each retrieval quest. 
 
-##### Highlights
+**Highlights:**
 - Automated Sleuthing: Finds answers with AI finesse.   
 - Handling lengthy texts, a 200-page PDF is no problem.
 
-##### Effects
+**Effects:**
 We can get the structured format like below:
 ![](https://hexo.kygoho.win/upload/uploads/c99ef706-c250-4810-b4e0-d07fbbdb04b0.jpg)
 ```json
@@ -140,10 +156,57 @@ required = ['value', 'unit', 'from_sentences'],
             "from_sentences": content.Schema(type=content.Type.STRING),
         }
 )        
-
 ```
-##### Retrieve Questions
-后端图十一
+
+**Retrieve Questions:**
+| **Tags**               | **Questions**                                                                                                                                                    |
+|-------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| B-ENV_GHG_AET          | What were the total greenhouse gas emissions (in tCO2e) for the reporting period?                                                                                |
+| B-ENV_GHG_AE1          | What were the direct greenhouse gas emissions (Scope 1, in tCO2e) from sources owned or controlled by the organization during the reporting period?              |
+| B-ENV_GHG_AE2          | What were the indirect greenhouse gas emissions (Scope 2, in tCO2e) from purchased energy during the reporting period?                                           |
+| B-ENV_GHG_AE3          | What were the other indirect greenhouse gas emissions (Scope 3, in tCO2e) throughout the organization's value chain during the reporting period?                |
+| B-ENV_GHG_EIT          | What is the total emission intensity (tCO2e/[Organisation-Specific Metric, e.g., revenue]) for the reporting period? Please specify the organisation-specific metric used. |
+| B-ENV_GHG_EI1          | What is the Scope 1 emission intensity (tCO2e/[Organisation-Specific Metric, e.g., production units]) for the reporting period? Please specify the organisation-specific metric used. |
+| B-ENV_GHG_EI2          | What is the Scope 2 emission intensity (tCO2e/[Organisation-Specific Metric, e.g., square footage]) for the reporting period? Please specify the organisation-specific metric used. |
+| B-ENV_GHG_EI3          | What is the Scope 3 emission intensity (tCO2e/[Organisation-Specific Metric, e.g., product sold]) for the reporting period? Please specify the organisation-specific metric used. |
+| B-ENV_ENC_TEC          | What was the total energy consumption (in MWhs or GJ) during the reporting period?                                                                               |
+| B-ENV_ENC_ECI          | What is the energy consumption intensity (MWhs or GJ/[Organisation-Specific Metric, e.g., square footage]) for the reporting period? Please specify the organisation-specific metric used. |
+| B-ENV_WAC_TWC          | What was the total water consumption (in ML or m³) during the reporting period?                                                                                  |
+| B-ENV_WAC_WCI          | What is the water consumption intensity (ML or m³/[Organisation-Specific Metric, e.g., unit produced]) for the reporting period? Please specify the organisation-specific metric used. |
+| B-ENV_WAG_TWG          | What was the total weight of waste generated (in tons) during the reporting period?                                                                              |
+| B-SOC_GED_CEG_M        | What percentage of current employees are male?                                                                                                                  |
+| B-SOC_GED_CEG_F        | What percentage of current employees are female?                                                                                                                |
+| B-SOC_GED_NHG_M        | What percentage of new hires were male during the reporting period?                                                                                             |
+| B-SOC_GED_NHG_F        | What percentage of new hires were female during the reporting period?                                                                                           |
+| B-SOC_GED_ETG_M        | What percentage of employee turnover was male during the reporting period?                                                                                      |
+| B-SOC_GED_ETG_F        | What percentage of employee turnover was female during the reporting period?                                                                                    |
+| B-SOC_AGD_CEA_U30      | What percentage of current employees are under 30 years old?                                                                                                    |
+| B-SOC_AGD_CEA_B35      | What percentage of current employees are between 30 and 50 years old?                                                                                          |
+| B-SOC_AGD_CEA_A50      | What percentage of current employees are above 50 years old?                                                                                                   |
+| B-SOC_AGD_NHI_U30      | What percentage of new hires were under 30 years old during the reporting period?                                                                               |
+| B-SOC_AGD_NHI_B35      | What percentage of new hires were between 30 and 50 years old during the reporting period?                                                                      |
+| B-SOC_AGD_NHI_A50      | What percentage of new hires were above 50 years old during the reporting period?                                                                               |
+| B-SOC_AGD_TOR_U30      | What percentage of employee turnover was under 30 years old during the reporting period?                                                                        |
+| B-SOC_AGD_TOR_B35      | What percentage of employee turnover was between 30 and 50 years old during the reporting period?                                                               |
+| B-SOC_AGD_TOR_A50      | What percentage of employee turnover was above 50 years old during the reporting period?                                                                        |
+| B-SOC_EMP_TNM          | What is the total number of employees at the end of the reporting period?                                                                                       |
+| B-SOC_EMP_TTN          | What is the total number of employee turnover during the reporting period?                                                                                      |
+| B-SOC_DEV_ATH_M        | What were the average training hours per male employee during the reporting period?                                                                             |
+| B-SOC_DEV_ATH_F        | What were the average training hours per female employee during the reporting period?                                                                           |
+| B-SOC_OHS_FAT          | How many work-related fatalities occurred during the reporting period?                                                                                          |
+| B-SOC_OHS_HCI          | How many high-consequence work-related injuries (excluding fatalities) occurred during the reporting period?                                                    |
+| B-SOC_OHS_REC          | How many recordable work-related injuries occurred during the reporting period?                                                                                 |
+| B-SOC_OHS_RWI          | How many recordable work-related illnesses or health conditions occurred during the reporting period?                                                           |
+| B-GOV_BOC_BIN          | What percentage of board directors are independent?                                                                                                            |
+| B-GOV_BOC_WOB          | What percentage of board directors are women?                                                                                                                  |
+| B-GOV_MAD_WMT          | What percentage of the senior management team are women?                                                                                                       |
+| B-GOV_ETB_ACD          | How many the anti-corruption disclosures had made?                                                                                                             |
+| B-GOV_ETB_ACT_N        | How many employees received anti-corruption training during the reporting period?                                                                              |
+| B-GOV_ETB_ACT_P        | What percentage of employees received anti-corruption training during the reporting period?                                                                    |
+| B-GOV_CER_LRC          | What are all the relevant sustainability or ESG-related certifications held by the organization?                                                               |
+| B-GOV_ALF_AFD          | Which frameworks (such as GRI, TCFD, SASB, SDGs, etc.) and disclosure practices has the report adopted?                                                        |
+| B-GOV_ASS_ASR          | What type of assurance (internal, external, or none) has been provided for the sustainability report?                                                          |
+
 
 ### Data Validation
 **Ensures data accuracy with the precision of a Swiss watchmaker.**
