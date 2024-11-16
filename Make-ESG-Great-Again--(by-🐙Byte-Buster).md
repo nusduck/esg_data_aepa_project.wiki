@@ -50,8 +50,8 @@ Interactive charts with tooltips, animations on data load, and possibly loading 
 - UI Elements: Form elements for users to input their information and suggestions.
 - Animation: Success/failure animation on form submission, such as a checkmark for successful submissions or error messages.
 
-**Effort Page:**
-- Seems to be a placeholder (could have specific content if required later).
+**Workflow Page:**
+
 
 ##### 💿Components
 - Import File: Manages file uploads and shows success feedback.
