@@ -1,1 +1,77 @@
-# Frontend
+# Project Structure and Component Setup
+### 📰Pages
+**Home Page:**
+- Function: Acts as the entry point with options for navigation, project introduction, and an "Evaluate" button to proceed to the Evaluate Page.
+- Icons: lucide-react
+**Evaluate Page:**
+- Function: This page allows users to upload files and initiate evaluation. The uploaded data will then move into the Prompt Management System.
+- Animation: Add file upload animation, success will show success, failure will show error.
+**Model Page:**
+- Function: Displays the score model, key indicators, and specific case details for the ESG analysis.
+- Animation: When the mouse hovers over the card, an enlarged effect and a silver-green border will appear. At the same time, animate the data proportion progress bar and insert pictures.
+
+**Analysis Page:**
+- Function: Main dashboard that provides an overview of ESG metrics and allows navigation between different categories (Overall, Environmental, Social, Governance).
+- UI Elements: 
+Add navigation options (like buttons or tabs) for switching between Overall, ENV, SOC, and GOV sections.
+Use components like ESGBreakdown.tsx and MetricChart.tsx to display detailed metrics with charts and progress indicators.
+- Animations: 
+Smooth transitions when switching between sections. 
+Interactive charts with tooltips, animations on data load, and possibly loading animations on initial load.
+
+**Validation Page:**
+- Function: Because there will be some errors in AI identification tags, now we identify the tags with low scores by checking and scoring, and make manual modification. People in the program.
+
+**Contact Page:**
+- Function: Contains contact information and a feedback form for user suggestions.
+- UI Elements: Form elements for users to input their information and suggestions.
+- Animation: Success/failure animation on form submission, such as a checkmark for successful submissions or error messages.
+
+**Workflow Page:**
+
+
+### 💿Components
+- Import File: Manages file uploads and shows success feedback.
+- Prompt Management System: Manages sections like Parse, Annotate, Realtime Parse, Green Wash, Retrieve.
+- Dashboard: Displays navigation options (Overall, ENV, SOC, GOV) and charts (Line, Pie, Bar, etc.)
+- Charts: Separate components for Line Chart, Card, Pie Chart, Bar Chart, Progress Line, Realtime News, Wash Green.
+
+
+# Frontend Setup
+**Create a React Project:** Use npx create-react-app esg-website --template typescript to set up a TypeScript-based React project.
+
+**Install Dependencies:** 
+- Charting: ```recharts```
+- Icon: ```lucide-react```
+- Animations: ```framer-motion```
+
+**File structure:** 
+
+
+
+# Data Flow
+**Import Data:**
+- Evaluate Page: Handles file imports. Once a file is imported, parse it and store the data in a global state.
+
+**Data Passing:**
+- Pass imported data to the Dashboard and Prompt Management System to update the visualizations and indicators in real-time.
+
+# Styling and UI
+For the Styling and UI of the ESG website, we’ll use a dark green theme to give a professional, eco-friendly look. The primary colors will include deep green shades for backgrounds and highlights, complemented by lighter greens and white for text and accents. We’ll use Tailwind CSS to handle most of the styling, leveraging its utility classes for rapid development, and some custom CSS for finer adjustments.
+
+**Key Styling Elements:**
+
+Theme Colors:
+- Dark Green for backgrounds to create a solid, eco-focused look.
+- Accent Green for highlights, buttons, and hover effects, providing a bright contrast that draws attention to key elements.
+- Light Green and White for text to maintain readability and visual appeal against dark backgrounds.
+
+**Layout and Component Styling🤩:**
+- Navbar: A fixed navbar with a dark green background and icons for easy navigation between pages. Hover effects and active states will be styled with accent greens to improve user interaction.
+- Dashboard and Cards: The dashboard will feature individual cards for Environment, Society, and Governance metrics. Tailwind’s utility classes will allow quick adjustments to padding, margins, and borders to give these components a clean, modular look.
+- Icons: We’ll use the Lucide icons library for navigation icons, adding a modern touch and enhancing visual clarity.
+
+**Animations:**
+* Mainly focused on dashboard and analysis pages, icons and cards.
+* By using Tailwind CSS for utility-driven styling, we can maintain a consistent color scheme and adapt easily to design updates. The dark green theme combined with clean animations will give the ESG website a polished, environmentally-conscious aesthetic.
+
