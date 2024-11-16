@@ -3,9 +3,11 @@
 **Home Page:**
 - Function: Acts as the entry point with options for navigation, project introduction, and an "Evaluate" button to proceed to the Evaluate Page.
 - Icons: lucide-react
+
 **Evaluate Page:**
 - Function: This page allows users to upload files and initiate evaluation. The uploaded data will then move into the Prompt Management System.
 - Animation: Add file upload animation, success will show success, failure will show error.
+
 **Model Page:**
 - Function: Displays the score model, key indicators, and specific case details for the ESG analysis.
 - Animation: When the mouse hovers over the card, an enlarged effect and a silver-green border will appear. At the same time, animate the data proportion progress bar and insert pictures.
@@ -28,7 +30,7 @@ Interactive charts with tooltips, animations on data load, and possibly loading 
 - Animation: Success/failure animation on form submission, such as a checkmark for successful submissions or error messages.
 
 **Workflow Page:**
-
+- Show the advanced technology of backend applications and our efforts.
 
 ### 💿Components
 - Import File: Manages file uploads and shows success feedback.
@@ -46,7 +48,29 @@ Interactive charts with tooltips, animations on data load, and possibly loading 
 - Animations: ```framer-motion```
 
 **File structure:** 
-
+```css
+src/
+├── components/
+│   ├── metrics/
+│   │   ├── EnvironmentalMetrics.tsx
+│   │   ├── GovernanceMetrics.tsx
+│   │   ├── OverallMetrics.tsx
+│   │   ├── SocialMetrics.tsx
+│   ├── ESGBreakdown.tsx
+│   ├── ESGDashboard.tsx
+│   ├── MetricChart.tsx
+│   └── ScoreCard.tsx
+├── pages/
+│   ├── AnalysisPage.tsx
+│   ├── ContactPage.tsx
+│   ├── EffortPage.tsx
+│   ├── EvaluatePage.tsx
+│   ├── HomePage.tsx
+│   └── ModelPage.tsx
+├── App.tsx
+├── index.css
+├── main.tsx
+```
 
 
 # Data Flow
