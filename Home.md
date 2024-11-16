@@ -9,7 +9,7 @@
 - [Website](https://supernbesg.iocom.me)<br>
 - [Slides](https://supernbesg-tdu2lw1.gamma.site)
 
-### ⭐Main Future:
+### ⭐Main Future
 - AI-Powered Backend: Cutting-edge AI drives deep ESG data extraction and analysis.
 - Interactive Frontend: Dive into an immersive ESG data experience.
 - BERT Integration: Simplifying NLP for seamless processing.
