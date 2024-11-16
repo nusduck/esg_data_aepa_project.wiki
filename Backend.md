@@ -28,12 +28,12 @@ Keeps track of every PDF's journey to Markdown glory.
 - Configurable: Adjust settings with YAML files and command-line magic. 
 
 **Effects:**
-##### Original format:
+- **Original format:**
 ![](https://hexo.kygoho.win/upload/uploads/30aac6c1-b9b2-457c-92bb-6ede835461df.jpg)
-##### Parse Result:
+- **Parse Result:**
 ![](https://hexo.kygoho.win/upload/uploads/19e37e3b-074f-44e0-9e60-c77d0b59fdee.jpg)
 
-### 🧹Data Cleaned Data Detox
+### Data Cleaned Data Detox 🧹
 **Cleans up Markdown content like a digital Marie Kondo, ensuring your data sparks joy.**
 ##### Main Features
 - Table Transformation: 
