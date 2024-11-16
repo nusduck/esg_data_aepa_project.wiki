@@ -266,18 +266,63 @@ required = ['value', 'unit', 'from_sentences'],
 
 **Step 8:** Specify the quality of the retrieving process
 - 📝Reduced items:
-Missing question_id: deduct one point
+    Missing question_id: deduct one point
 
-Describe the invalid values with text rather than "N/A"- deduct 0.3 points
+    Describe the invalid values with text rather than "N/A"- deduct 0.3 points
 
-Unit inconsistency - deduct 0.3 points
+    Unit inconsistency - deduct 0.3 points
 
-Repeated occurrence of units (%) - deduct 0.3 points
+    Repeated occurrence of units (%) - deduct 0.3 points
 
-The sum of percentages is not equal to 1 in a group- deduct 1 point for a group
+    The sum of percentages is not equal to 1 in a group- deduct 1 point for a group
 
-- 🏆🎉🎉The histogram of confidence scores:
+- 🏆🎉The histogram of confidence scores(measure the extraction quality):
 ![](https://hexo.kygoho.win/upload/uploads/f35becc9-b6f2-4e1c-b1cd-5d4b4eb89b7c.jpg)
+
+- 🎉The scores obtained by the validation process: 
+
+    The second column measures the quality of the extraction of our model(i.e. confidence scores).
+
+    The third column of scores measures the quality of the ESG report of each company.
+
+| Report                                              | Extraction Quality Score | Report Quality Score |
+|-----------------------------------------------------|--------------------------|-----------------------|
+| Great Eastern Holdings Ltd_report                  | 0.83                     | 0.87                 |
+| Oversea-Chinese Banking Corporation Limited_report | 0.87                     | 0.87                 |
+| UOB-Kay Hian Holdings Limited_report              | 0.87                     | 0.20                 |
+| ValueMax Group Limited_report                     | 0.85                     | 0.38                 |
+| Sing Investments & Finance Limited_report         | 0.86                     | 0.93                 |
+| Hong Leong Finance Limited_report                 | 0.84                     | 0.89                 |
+| Singapore Exchange Limited_report                 | 0.88                     | 0.51                 |
+| IFS Capital Limited_report                        | 0.89                     | 0.29                 |
+| Hotung Investment Holdings Limited_report         | 0.87                     | 0.40                 |
+| AF Global Limited_report                          | 0.86                     | 0.27                 |
+| Pine Capital Group Limited_report                 | 0.87                     | 0.13                 |
+| Transcorp Holdings Limited_report                 | 0.97                     | 0.16                 |
+| Uni-Asia Group Limited_report                     | 0.78                     | 0.64                 |
+| Courage Investment Group Limited_report           | 0.82                     | 0.78                 |
+| Pacific Century Regional Developments Limited_report | 0.89                  | 0.24                 |
+| Forise International Limited_report               | 0.68                     | 0.71                 |
+| DBS Group Holdings Limited_report                 | 0.76                     | 0.62                 |
+| GK Goh Holdings Limited_report                    | 0.86                     | 0.64                 |
+| British and Malayan Holdings Limited_report       | 0.87                     | 0.13                 |
+| Singapura Finance Ltd_report                      | 0.87                     | 0.73                 |
+| Maxi-Cash Financial Services Corporation Ltd_report | 0.87                   | 0.29                 |
+| Singapore Reinsurance Corporation Limited_report  | 0.85                     | 0.80                 |
+| Reenova Investment Holding Limited_report         | 0.82                     | 0.89                 |
+| United Overseas Bank Limited_report               | 0.84                     | 0.87                 |
+| Sunrise Shares Holdings Ltd_report                | 1.00                     | 0.00                 |
+| iFast Corporation Ltd_report                      | 0.87                     | 0.56                 |
+| TIH Limited_report                                | 0.83                     | 0.58                 |
+| The Trendlines Group Ltd_report                   | 0.87                     | 0.44                 |
+| Jasper Investments Limited_report                 | 0.88                     | 0.09                 |
+| Ayondo Ltd_report                                 | 0.87                     | 0.09                 |
+| MoneyMax Financial Services Ltd_report            | 0.83                     | 0.31                 |
+| United Overseas Insurance Limited_report          | 0.83                     | 0.71                 |
+| Net Pacific Financial Holdings Limited_report     | 0.86                     | 0.36                 |
+| Innopac Holdings Limited_report                   | 0.86                     | 0.09                 |
+
+
 **Step 9:** "Human-in-the-loop" 👩‍🏫👨‍🏫
 - 📉Low-quality ESG reports
 ![](https://hexo.kygoho.win/upload/uploads/933d2b41-fdb3-4e96-99ab-abcde5e4d65e.jpg)
@@ -285,39 +330,39 @@ The sum of percentages is not equal to 1 in a group- deduct 1 point for a group
 
 
 ### 📈 Scored Model 
-- ♻️ Quantitative ESG Assessment: The scoring model evaluates ESG performance comprehensively across Environmental, Social, and Governance (ESG) dimensions, acting as a “seasoned judge.
-- 📝 Weighted Metrics Analysis: Uses a structured model where each ESG dimension includes specific metrics with weighted significance—for example, GHG emissions, energy and water usage, and governance structures
-- 🔍 Differentiation of Positive and Negative Metrics: Metrics are classified as either positive or negative based on their environmental, social, and governance implications. Positive metrics (e.g., diversity, employment, health and safety) contribute positively to the ESG score, where higher values indicate better performance. In contrast, negative metrics (e.g., greenhouse gas emissions, waste, water usage) are scored such that lower values reflect better performance. The classification ensures that each metric is aligned with its impact, allowing the scoring model to accurately represent a company’s ESG performance. By applying appropriate z-score transformations, positive metrics reward high values, while negative metrics penalize them, fostering a balanced assessment across various ESG dimensions.
+- ♻️ **Quantitative ESG Assessment:** The scoring model evaluates ESG performance comprehensively across Environmental, Social, and Governance (ESG) dimensions, acting as a “seasoned judge.
+- 📝 **Weighted Metrics Analysis:** Uses a structured model where each ESG dimension includes specific metrics with weighted significance—for example, GHG emissions, energy and water usage, and governance structures
+- 🔍 **Differentiation of Positive and Negative Metrics:** Metrics are classified as either positive or negative based on their environmental, social, and governance implications. Positive metrics (e.g., diversity, employment, health and safety) contribute positively to the ESG score, where higher values indicate better performance. In contrast, negative metrics (e.g., greenhouse gas emissions, waste, water usage) are scored such that lower values reflect better performance. The classification ensures that each metric is aligned with its impact, allowing the scoring model to accurately represent a company’s ESG performance. By applying appropriate z-score transformations, positive metrics reward high values, while negative metrics penalize them, fostering a balanced assessment across various ESG dimensions.
 
 ![](https://hexo.kygoho.win/upload/uploads/f63e5b5e-a2e8-4cee-9173-24fd69e388ef.jpg)
 
-**🕵️‍♂️ The weighting of these ESG indicators is based on standards from MSCI ESG Ratings, SASB (Sustainability Accounting Standards Board), GRI (Global Reporting Initiative), and UN PRI (Principles for Responsible Investment).**
+🕵️‍♂️ The weighting of these ESG indicators is based on standards from **MSCI ESG Ratings, SASB (Sustainability Accounting Standards Board), GRI (Global Reporting Initiative)**, and **UN PRI (Principles for Responsible Investment).**
 
-- 🎉 Benchmarking with Z-Score Standardization: Applies z-score normalization to compare company performance against industry benchmarks, allowing for fair evaluation across organizations of different scales. Fixed baseline averages use a set benchmark that doesn't change with new data. This approach ensures stability in scoring and allows for consistent comparisons over time. It’s especially useful for long-term performance tracking.
+- 🎉 **Benchmarking with Z-Score Standardization:** Applies z-score normalization to compare company performance against industry benchmarks, allowing for fair evaluation across organizations of different scales. Fixed baseline averages use a set benchmark that doesn't change with new data. This approach ensures stability in scoring and allows for consistent comparisons over time. It’s especially useful for long-term performance tracking.
 
-- 📖 Adaptive to Missing Data: Missing data is assigned a neutral score of 5 on a 1-10 scale, ensuring that unavailable information neither rewards nor penalizes the final ESG score.
+- 📖 **Adaptive to Missing Data:** Missing data is assigned a neutral score of 5 on a 1-10 scale, ensuring that unavailable information neither rewards nor penalizes the final ESG score.
 
-- 💯 Intuitive Letter Rating System: Summarizes ESG performance with a letter rating from ‘AAA’ to ‘CCC,’ making it easy to interpret results and identify sustainability leaders and laggards.
+- 💯 **Intuitive Letter Rating System:** Summarizes ESG performance with a letter rating from ‘AAA’ to ‘CCC,’ making it easy to interpret results and identify sustainability leaders and laggards.
 
-- 🏆 Summary Table of Company Scores: 
+- 🏆 **Summary Table of Company Scores:** 
 ![](https://hexo.kygoho.win/upload/uploads/ddd41892-3ebc-4ffb-a604-ad7636ef10e9.jpg)
 
-📰 Displays Total ESG Score alongside Environmental (ENV), Social (SOC), Governance (GOV), and Coverage Scores for each company. 
+    📰 Displays Total ESG Score alongside Environmental (ENV), Social (SOC), Governance (GOV), and Coverage Scores for each company. 
 
-🚨 Shows detailed metric scores under each dimension (e.g., ENV_GHG, SOC_Training, GOV_Ethics).
+    🚨 Shows detailed metric scores under each dimension (e.g., ENV_GHG, SOC_Training, GOV_Ethics).
 
-Corresponding Letter Rating (e.g., AA, BBB) indicating ESG performance relative to peers.
+    Corresponding Letter Rating (e.g., AA, BBB) indicating ESG performance relative to peers.
 
-### 🚨Green Wash Analysis (AI-driven) Greenwashing Guardian
+### Green Wash Analysis (AI-driven) Greenwashing Guardian🚨
 **Detects greenwashing with Gemini-Flash, ensuring ESG integrity.**
-##### Main Features
+**Main Features:**
 - Greenwashing Detection: Analyzes reports for greenwashing shenanigans. 
 - Customized greenwashing assessment rules: Adjust the prompt to modify our greenwashing rules.
  
-##### Highlights
+**Highlights:**
 - Automated Vigilance: Guards against greenwashing with AI insight.   
 
-##### Rule of assessment
+**Rule of assessment:**
 ```markdown
 Alignment of Goals and Actions: Has the company set clear sustainability goals and provided data to support its progress? Are there phased achievements and specific short-term action plans? If the goals remain aspirational without concrete data, mark as potential greenwashing.
 Data Transparency and Credibility: Are the sustainability data in the report specific, quantifiable, and transparent? Has the report been verified by an independent third party? If data are vague or lack third-party verification, mark as potential greenwashing.
@@ -327,14 +372,17 @@ Sustainability “Gaps”: Does the report cover the sustainability of the suppl
 Consistency and Transparency of Reporting: When comparing reports across different years, is there evidence of selective disclosure or changes in how negative information is presented? Does the company meet industry standards for transparency, especially in key environmental and social performance metrics? If reporting is inconsistent or falls short of industry standards, mark it as potential greenwashing.
 ```
 
-### 📰Real-time Information Obtain (AI-driven) Real-time ESG Sleuth
+### Real-time Information Obtain (AI-driven) Real-time ESG Sleuth📰
 **Hunts for real-time ESG info like a digital news hound.**
-##### Main Features
+
+**Main Features:**
 - Real-time Search by AI based on Google: Fetch the latest ESG news with flair. 
 - Comprehensive summary: Includes both positive and negative reviews, allowing you to learn more.
-##### Highlights
-- Automated News Gathering: Keeps you updated with real-time ESG insights.   
-##### Examples
+
+**Highlights:**
+- Automated News Gathering: Keeps you updated with real-time ESG insights.  
+ 
+**Examples:**
 ```markdown
 ESG Analysis of Net Pacific Financial Holdings Limited
 Positive Aspects (Inferences and General Trends):
