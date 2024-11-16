@@ -63,6 +63,8 @@ Here's a graph of the distribution of data on sentence scores vs. density
 **Main Features:**
 - Text Annotation: 
 Annotates text with BIO scheme precision
+  - [BIO Scheme](https://raw.githubusercontent.com/nusduck/esg_data_aepa_project/refs/heads/main/data/esg_metrics/ESG%20Metrics%20BIO%20Tagging%20Scheme.md)
+  - [Prompt for annotation](https://raw.githubusercontent.com/nusduck/esg_data_aepa_project/refs/heads/main/data/prompt/anotation/user_prompt.txt)
 
 - Log Everything: 
 Tracks every annotation adventure. 
