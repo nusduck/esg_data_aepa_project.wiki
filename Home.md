@@ -1,4 +1,4 @@
-# Make ESG Great Again  (by 🐙Byte Buster)
+# Make ESG Great (by 🐙Byte Buster)
 **Welcome to the Byte Buster's wiki!**
 
 ## Project Overview
